@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Notifikasi Animasi Chaining jQuery</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    #notification {
+      display: none;
+      width: 300px;
+      margin: 30px auto;
+      padding: 15px;
+      color: white;
+      font-weight: bold;
+      text-align: center;
+      border-radius: 5px;
+      background-color: gray;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="notification">Ini adalah notifikasi animasi chaining!</div>
+
+  <script>
+    $(document).ready(function () {
+      $("#notification")
+        .css("background-color", "#28a745") // ubah warna hijau
+        .fadeIn(600)                      // memudar muncul
+        .slideDown(600)                   // meluncur ke bawah
+        .delay(3000)                     // tunggu 3 detik
+        .slideUp(600)                    // geser ke atas
+        .fadeOut(600);                   // memudar hilang
+    });
+  </script>
+
+</body>
+</html>

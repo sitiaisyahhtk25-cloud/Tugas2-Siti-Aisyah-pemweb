@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>FAQ Interaktif</title>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        #faq {
+            background: white;
+            width: 500px;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0px 8px 15px rgba(0,0,0,0.15);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .pertanyaan {
+            padding: 12px 15px;
+            border-bottom: 1px solid #ddd;
+            cursor: pointer;
+            position: relative;
+            transition: background 0.2s;
+        }
+
+        .pertanyaan::after {
+            content: '+';
+            position: absolute;
+            right: 15px;
+            font-weight: bold;
+        }
+
+        .pertanyaan.active::after {
+            content: '-';
+        }
+
+        .pertanyaan:hover {
+            color: blue;
+            background: #f9f9f9;
+        }
+
+        .jawaban {
+            display: none;
+            padding: 10px 15px;
+            background: #fafafa;
+            border-left: 3px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+<div id="faq">
+    <h2>FAQ Interaktif</h2>
+
+    <div class="pertanyaan">1. Apa itu HTML?</div>
+    <div class="jawaban">HTML adalah bahasa markup untuk membuat struktur halaman web.</div>
+
+    <div class="pertanyaan">2. Apa itu CSS?</div>
+    <div class="jawaban">CSS digunakan untuk mengatur tampilan dan gaya halaman web.</div>
+
+    <div class="pertanyaan">3. Apa itu JavaScript?</div>
+    <div class="jawaban">JavaScript adalah bahasa pemrograman untuk membuat halaman web interaktif.</div>
+
+    <div class="pertanyaan">4. Apa itu jQuery?</div>
+    <div class="jawaban">jQuery adalah library JavaScript untuk memudahkan manipulasi DOM.</div>
+
+    <div class="pertanyaan">5. Apa itu DOM?</div>
+    <div class="jawaban">DOM adalah representasi struktur dokumen yang dapat dimanipulasi melalui kode.</div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        $(".pertanyaan").click(function() {
+            $(this).toggleClass("active");
+            $(this).next(".jawaban").slideToggle(200);
+        });
+
+        $(".pertanyaan").hover(
+            function() { $(this).css("color", "blue"); },
+            function() { $(this).css("color", "black"); }
+        );
+    });
+</script>
+
+</body>
+</html>

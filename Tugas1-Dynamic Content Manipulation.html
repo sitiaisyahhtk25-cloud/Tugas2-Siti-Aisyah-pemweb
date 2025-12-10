@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tugas 1 – Biodata DOM</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; }
+    #biodata {
+      border: 1px solid #ccc;
+      padding: 16px;
+      width: 320px;
+      border-radius: 8px;
+    }
+    #foto-profil {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      display: block;
+      margin-bottom: 10px;
+    }
+    button { margin: 4px 2px; }
+  </style>
+</head>
+<body>
+
+  <h2>Biodata Mahasiswa (DOM)</h2>
+
+  <div id="biodata">
+    <img id="foto-profil"
+         src="data:image/jpeg;base64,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"
+         alt="Foto Profil" />
+
+    <p>Nama: <span id="nama">Siti Aisyah</span></p>
+    <p>NIM: <span id="nim">0110125154</span></p>
+    <p>Program Studi: <span id="prodi">Sistem Informasi</span></p>
+  </div>
+
+  <div>
+    <button onclick="ubahNama()">Ubah Nama</button>
+    <button onclick="ubahProdi()">Ubah Program Studi</button>
+    <button onclick="gantiFoto()">Ganti Foto</button>
+    <button onclick="sembunyikanBiodata()">Sembunyikan Biodata</button>
+    <button onclick="tampilkanBiodata()">Tampilkan Biodata</button>
+  </div>
+
+  <script>
+    function ubahNama() {
+      const namaBaru = prompt("Masukkan nama baru:");
+      if (namaBaru) {
+        document.getElementById("nama").innerHTML = namaBaru;
+      }
+    }
+
+    function ubahProdi() {
+      const prodiBaru = prompt("Masukkan program studi baru:");
+      if (prodiBaru) {
+        document.getElementById("prodi").innerHTML = prodiBaru;
+      }
+    }
+
+    function gantiFoto() {
+      const urlBaru = prompt("Masukkan URL foto baru:");
+      if (urlBaru) {
+        const img = document.getElementById("foto-profil");
+        img.setAttribute("src", urlBaru);   // memakai setAttribute
+      }
+    }
+
+    function sembunyikanBiodata() {
+      document.getElementById("biodata").style.display = "none";
+    }
+
+    function tampilkanBiodata() {
+      document.getElementById("biodata").style.display = "block";
+    }
+  </script>
+
+</body>
+</html>
+
+
